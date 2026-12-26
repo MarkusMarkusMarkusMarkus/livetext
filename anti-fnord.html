@@ -138,64 +138,9 @@
   }
   .back:hover { color: var(--text-muted); }
 
-  /* Password gate */
-  #gate {
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-  }
-  #gate-inner {
-    max-width: 320px;
-    width: 100%;
-    padding: 32px;
-    text-align: center;
-  }
-  #gate h1 {
-    font-family: var(--serif);
-    font-size: 24px;
-    font-weight: 500;
-    margin: 0 0 8px;
-  }
-  #gate p {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin: 0 0 20px;
-  }
-  #gate input {
-    width: 100%;
-    padding: 10px 12px;
-    font-size: 14px;
-    border: 0.5px solid var(--border-strong);
-    border-radius: 6px;
-    background: var(--surface);
-    font-family: var(--sans);
-    outline: none;
-  }
-  #gate input:focus { border-color: var(--text); }
-  #gate-error {
-    color: #b33;
-    font-size: 12px;
-    margin-top: 8px;
-    min-height: 16px;
-  }
-  body.unlocked #gate { display: none; }
-  body:not(.unlocked) .wrap { display: none; }
 </style>
 </head>
 <body>
-
-<div id="gate">
-  <div id="gate-inner">
-    <h1>livetext</h1>
-    <p>password</p>
-    <input type="password" id="gate-input" autofocus>
-    <div id="gate-error"></div>
-  </div>
-</div>
 
 <div class="wrap">
   <div class="mockup">
@@ -222,26 +167,6 @@
 </div>
 
 <script>
-(function() {
-  var PASSWORD = '@nosilverv';
-  var input = document.getElementById('gate-input');
-  var error = document.getElementById('gate-error');
-  if (sessionStorage.getItem('unlocked') === 'yes') {
-    document.body.classList.add('unlocked');
-  }
-  input.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') {
-      if (input.value === PASSWORD) {
-        sessionStorage.setItem('unlocked', 'yes');
-        document.body.classList.add('unlocked');
-      } else {
-        error.textContent = 'nope';
-        input.value = '';
-      }
-    }
-  });
-})();
-
 (function() {
   var btnW = document.getElementById('t1-w');
   var btnM = document.getElementById('t1-m');
